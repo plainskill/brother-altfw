@@ -1,0 +1,6 @@
+*.djf
+*.bin
+*.upd
+__pycache__/
+extractions/
+toner_dump_*.bin
