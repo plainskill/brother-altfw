@@ -1,13 +1,22 @@
 #!/usr/bin/env python3
 """
-Brother TN730/TN760 Toner Chip Reset Tool
+Brother TN730/TN760 Toner Chip Investigation Tool
 For use on Raspberry Pi (any model with I2C)
 
-Wiring (cartridge chip contacts to Pi GPIO header):
+NOTE: The TN-730/TN-760 chip is a custom ASIC with SHA-1 authentication,
+NOT a standard I2C EEPROM. It requires the printer's specific power
+sequencing and authentication handshake to respond. Standard I2C probing
+from a Pi likely won't detect it.
+
+ALSO TRY: The mechanical gear reset (no electronics needed):
+  https://github.com/umzr/how-to-hack-brother-printer-toner-cartridge-
+  Summary: disassemble cartridge (3 screws), release gear lock, reset flag.
+
+Wiring (if you want to try I2C probing):
   Pi Pin 6  (GND)  → Chip GND  (usually the left/edge-most pad)
-  Pi Pin 1  (3.3V) → Chip VCC  (if present — some chips are bus-powered)
-  Pi Pin 3  (SDA)  → Chip SDA  (data)
-  Pi Pin 5  (SCL)  → Chip SCL  (clock)
+  Pi Pin 1  (3.3V) → Chip VCC
+  Pi Pin 3  (SDA)  → Chip SDA
+  Pi Pin 5  (SCL)  → Chip SCL
 
 Run: sudo python3 toner_chip_reset.py
 
