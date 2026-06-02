@@ -4,3 +4,4 @@
 __pycache__/
 extractions/
 toner_dump_*.bin
+.lcm/
